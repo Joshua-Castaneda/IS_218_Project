@@ -1,0 +1,74 @@
+{% extends "car_advisor/layout.html" %}
+
+{% block content %}
+<div class="services-hero">
+    <div class="container">
+        <div class="hero-text-center">
+            <span class="eyebrow">Professional Expertise</span>
+            <h1>Our Advisory Services</h1>
+            <p>Bridging the gap between luxury dreams and smart financial ownership. We do the data mining so you don't have to.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="padding: 80px 15px;">
+    
+    <div class="service-row">
+        <div class="service-visual">
+            <div class="visual-badge">📊</div>
+            <div class="visual-backdrop"></div>
+        </div>
+        <div class="service-desc-box">
+            <h3>5 & 10 Year Maintenance Projections</h3>
+            <p>Buying a used luxury car is the easy part—maintaining it is where most buyers fail. Our projections go beyond basic oil changes.</p>
+            <ul class="professional-list">
+                <li>Detailed forecast of "Big Ticket" repairs (Timing belts, Air suspension, etc.)</li>
+                <li>Known factory weak points categorized by mileage intervals.</li>
+                <li>Real-world labor cost estimates based on North Jersey shop rates.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="service-row reverse">
+        <div class="service-desc-box">
+            <h3>Proprietary Affordability Scoring</h3>
+            <p>Our algorithm pits vehicles against each other using our unique scoring system. It’s not just about the sticker price.</p>
+            <ul class="professional-list">
+                <li>Side-by-side reliability vs. prestige trade-off analysis.</li>
+                <li>Depreciation curve mapping for the next 36 months of ownership.</li>
+                <li>Fuel-to-Maintenance ratio comparisons.</li>
+            </ul>
+        </div>
+        <div class="service-visual">
+            <div class="visual-badge">⚖️</div>
+            <div class="visual-backdrop"></div>
+        </div>
+    </div>
+
+    <div class="service-row">
+        <div class="service-visual">
+            <div class="visual-badge">🔍</div>
+            <div class="visual-backdrop"></div>
+        </div>
+        <div class="service-desc-box">
+            <h3>Pre-Purchase Intel & Dealer Negotiation</h3>
+            <p>Walk into the dealership with the upper hand. We provide the specific "Intelligence Report" for the car you're eyeing.</p>
+            <ul class="professional-list">
+                <li>Specific recall awareness reports and VIN-check guidance.</li>
+                <li>A customized "Dealer Checklist" of questions tailored to that model.</li>
+                <li>Safety rating deep-dives including structural longevity.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="services-cta">
+        <h2>Ready to make a smart purchase?</h2>
+        <p>Use our tools to find the right car, or speak directly with an advisor.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'compare' %}" class="btn-run">Run a Comparison</a>
+            <a href="{% url 'contact' %}" class="btn-outline-blue">Contact an Advisor</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

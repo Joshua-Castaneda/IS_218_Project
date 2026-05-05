@@ -1,0 +1,93 @@
+{% extends "car_advisor/layout.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="blue-box">
+            <span style="display:inline-block; margin-bottom: 10px; font-weight: bold;">$25,000</span>
+            <h2>Top Cars : Advisor Picks</h2>
+            <p>Find real ownership costs before buying. We compare 5 and 10-year luxury vehicles so you avoid expensive maintenance traps.</p>
+            <a href="{% url 'cars' %}"><button class="btn-white">KNOW MORE</button></a>
+        </div>
+    </div>
+</div>
+
+<div class="search-bar-container" style="background: #2d3e50; padding: 20px 0; margin-bottom: 30px;">
+    <form class="search-form" action="{% url 'cars' %}" method="get" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        
+        <select name="brand" 
+            onmouseover="this.style.backgroundColor='#2a3a4a'; this.style.boxShadow='0 0 5px rgba(0,162,255,0.5)';" 
+            onmouseout="this.style.backgroundColor='#22303e'; this.style.boxShadow='none';"
+            style="padding: 12px; border: 1px solid transparent; border-radius: 3px; background: #22303e; color: #fff; min-width: 180px; transition: all 0.3s ease; outline: none; cursor: pointer;">
+            <option value="All">Select Brand</option>
+            {% for brand in brands %}
+            <option value="{{ brand }}">{{ brand }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="year" 
+            onmouseover="this.style.backgroundColor='#2a3a4a'; this.style.boxShadow='0 0 5px rgba(0,162,255,0.5)';" 
+            onmouseout="this.style.backgroundColor='#22303e'; this.style.boxShadow='none';"
+            style="padding: 12px; border: 1px solid transparent; border-radius: 3px; background: #22303e; color: #fff; min-width: 180px; transition: all 0.3s ease; outline: none; cursor: pointer;">
+            <option value="All">Vehicle Age</option>
+            <option value="5">5-Year Old Models</option>
+            <option value="10">10-Year Old Models</option>
+        </select>
+
+        <button type="submit" 
+            onmouseover="this.style.backgroundColor='#008ae6'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(0,162,255,0.4)';" 
+            onmouseout="this.style.backgroundColor='#00a2ff'; this.style.transform='scale(1)'; this.style.boxShadow='none';"
+            style="background: #00a2ff; color: #fff; border: none; padding: 12px 30px; font-weight: bold; border-radius: 3px; cursor: pointer; transition: all 0.2s ease;">
+            SEARCH INVENTORY
+        </button>
+    </form>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Best Cars To Own (Low Maintenance)</h2>
+        <hr>
+    </div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 25px; padding: 20px 0; width: 100%; box-sizing: border-box;">
+    {% for vehicle in vehicles %}
+    <div 
+        onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.15)';" 
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.05)';"
+        style="background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+        
+        <div style="height: 200px; background: #ccc; position: relative;">
+            {% if vehicle.image %}
+            <img src="{{ vehicle.image.url }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ vehicle.brand }}">
+            {% endif %}
+            <div style="position: absolute; bottom: 0; right: 0; background: #00a2ff; color: #fff; padding: 5px 15px; font-weight: bold; font-size: 12px;">{{ vehicle.brand }}</div>
+        </div>
+
+        <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                <h3 style="margin: 0; font-size: 16px; color: #2d3e50; text-transform: uppercase;">{{ vehicle.model_name }}</h3>
+                <span style="color: #88c644; font-weight: bold; font-size: 16px;">${{ vehicle.price }}</span>
+            </div>
+            <p style="color: #777; font-size: 12px; line-height: 1.4; margin-bottom: 15px; flex-grow: 1;">Score: {{ vehicle.affordability_score }}/10. Maint: {{ vehicle.maintenance_cost_level }}.</p>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 10px; color: #777; font-size: 11px;">
+                <span>💺 {{ vehicle.seats }} Seats</span>
+                <span>⛽ {{ vehicle.fuel_type }}</span>
+                <span>🛡️ {{ vehicle.safety_rating }}</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+    </div>
+    <div class="container">
+    <div class="blue-banner">
+        <div>
+            <h3 style="margin:0; font-size: 24px;">Compare Vehicles Before You Buy</h3>
+            <p style="margin: 5px 0 0 0;">Submit details and see true maintenance costs side-by-side.</p>
+        </div>
+        <a href="{% url 'compare' %}" class="btn-outline-white">COMPARE CARS</a>
+    </div>
+</div>
+</div>
+{% endblock %}

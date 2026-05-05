@@ -1,0 +1,128 @@
+{% extends "car_advisor/layout.html" %}
+
+{% block content %}
+<div class="search-bar-container" style="background: #2d3e50; padding: 20px 0; margin-bottom: 30px;">
+    <form class="search-form" action="{% url 'cars' %}" method="get" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        
+        <select name="brand" 
+            onmouseover="this.style.backgroundColor='#2a3a4a'; this.style.boxShadow='0 0 5px rgba(0,162,255,0.5)';" 
+            onmouseout="this.style.backgroundColor='#22303e'; this.style.boxShadow='none';"
+            style="padding: 12px; border: 1px solid transparent; border-radius: 3px; background: #22303e; color: #fff; min-width: 180px; transition: all 0.3s ease; outline: none; cursor: pointer;">
+            <option value="All">Select Brand</option>
+            {% for brand in brands %}
+            <option value="{{ brand }}">{{ brand }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="year" 
+            onmouseover="this.style.backgroundColor='#2a3a4a'; this.style.boxShadow='0 0 5px rgba(0,162,255,0.5)';" 
+            onmouseout="this.style.backgroundColor='#22303e'; this.style.boxShadow='none';"
+            style="padding: 12px; border: 1px solid transparent; border-radius: 3px; background: #22303e; color: #fff; min-width: 180px; transition: all 0.3s ease; outline: none; cursor: pointer;">
+            <option value="All">Vehicle Age</option>
+            <option value="5">5-Year Old Models</option>
+            <option value="10">10-Year Old Models</option>
+        </select>
+
+        <button type="submit" 
+            onmouseover="this.style.backgroundColor='#008ae6'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(0,162,255,0.4)';" 
+            onmouseout="this.style.backgroundColor='#00a2ff'; this.style.transform='scale(1)'; this.style.boxShadow='none';"
+            style="background: #00a2ff; color: #fff; border: none; padding: 12px 30px; font-weight: bold; border-radius: 3px; cursor: pointer; transition: all 0.2s ease;">
+            SEARCH INVENTORY
+        </button>
+    </form>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Full Vehicle Inventory</h2>
+        <hr>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 25px; padding: 20px 0; width: 100%; box-sizing: border-box;">
+    {% for vehicle in vehicles %}
+    <div 
+        onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.15)';" 
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.05)';"
+        style="background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+        
+        <div style="height: 200px; background: #ccc; position: relative;">
+            {% if vehicle.image %}
+            <img src="{{ vehicle.image.url }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ vehicle.brand }}">
+            {% endif %}
+            <div style="position: absolute; bottom: 0; right: 0; background: #00a2ff; color: #fff; padding: 5px 15px; font-weight: bold; font-size: 12px;">{{ vehicle.year_category }}yr Model</div>
+        </div>
+
+        <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                <h3 style="margin: 0; font-size: 16px; color: #2d3e50; text-transform: uppercase;">{{ vehicle.brand }} {{ vehicle.model_name }}</h3>
+                <span style="color: #88c644; font-weight: bold; font-size: 16px;">${{ vehicle.price }}</span>
+            </div>
+            <p style="color: #777; font-size: 13px; line-height: 1.6; margin-bottom: 15px; flex-grow: 1;">
+                <strong style="color: var(--dark-slate);">Description:</strong> {{ vehicle.description}}<br>
+                <strong style="color: var(--dark-slate);">Trim:</strong> {{ vehicle.trim }}<br>
+                <strong style="color: var(--dark-slate);">Known Issues:</strong> {{ vehicle.common_issues }}
+            </p>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 10px; color: #777; font-size: 11px;">
+                <span>💺 {{ vehicle.seats }} Seats</span>
+                <span>⛽ {{ vehicle.fuel_type }}</span>
+                <span>🛡️ {{ vehicle.safety_rating }} Safety</span>
+            </div>
+            
+            <!-- USER FEEDBACK -->
+            <details class="advisor-card-accordion">
+                <summary class="advisor-accordion-title">Reviews & Feedback</summary>
+                
+                <div class="advisor-accordion-body">
+                    <div class="advisor-mini-reviews">
+                        {% for review in vehicle.reviews.all %}
+                        <div class="advisor-mini-review">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <strong style="font-size: 12px; color: #1a2533;">{{ review.user.username|default:"Guest" }}</strong>
+                                <span style="color: #eab308; font-size: 12px; font-weight: bold;">★ {{ review.rating }}</span>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin: 0; line-height: 1.4;">"{{ review.comment }}"</p>
+                        </div>
+                        {% empty %}
+                        <p style="font-size: 12px; color: #888; text-align: center; margin-bottom: 10px;">No reviews yet.</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="advisor-mini-form-container">
+                        <h4 style="margin: 0 0 10px 0; font-size: 13px; color: #2d3e50; border-bottom: 1px solid #eee; padding-bottom: 5px;">Leave a Review</h4>
+                        <form method="POST" action="{% url 'add_review' vehicle.id %}">
+                            {% csrf_token %}
+                            <div class="advisor-star-rating-mini">
+                                <input type="radio" id="star5_{{ vehicle.id }}" name="rating" value="5" /><label for="star5_{{ vehicle.id }}" title="5 stars">★</label>
+                                <input type="radio" id="star4_{{ vehicle.id }}" name="rating" value="4" /><label for="star4_{{ vehicle.id }}" title="4 stars">★</label>
+                                <input type="radio" id="star3_{{ vehicle.id }}" name="rating" value="3" /><label for="star3_{{ vehicle.id }}" title="3 stars">★</label>
+                                <input type="radio" id="star2_{{ vehicle.id }}" name="rating" value="2" /><label for="star2_{{ vehicle.id }}" title="2 stars">★</label>
+                                <input type="radio" id="star1_{{ vehicle.id }}" name="rating" value="1" required /><label for="star1_{{ vehicle.id }}" title="1 star">★</label>
+                            </div>
+                            
+                            <textarea name="comment" placeholder="What do you think of this car?" required class="advisor-mini-textarea"></textarea>
+                            
+                            <button type="submit" class="advisor-mini-submit">Post Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </details>
+
+
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align:center; grid-column: 1 / span 3; padding: 50px;">No vehicles found.</p>
+    {% endfor %}
+    </div>
+
+    <div class="services-cta" style="margin-bottom: 60px;">
+        <h2>Ready to make a smart purchase?</h2>
+        <p>Use our tools to find the right car, or speak directly with an advisor.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'compare' %}" class="btn-run">Run a Comparison</a>
+            <a href="{% url 'contact' %}" class="btn-outline-blue">Contact an Advisor</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "car_advisor/layout.html" %}
+
+{% block content %}
+<div class="container" style="padding: 40px 15px; min-height: 60vh;">
+    
+    {% if user.is_staff %}
+        <div style="margin-bottom: 25px;">
+            <h2 style="color: #2d3e50; margin-bottom: 5px;">Admin Feedback Report</h2>
+            <p style="color: #666;">Overview of all user ratings and comments across the platform.</p>
+        </div>
+
+        <div style="overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <table style="width: 100%; border-collapse: collapse; min-width: 700px;">
+                <thead>
+                    <tr>
+                        <th style="padding: 15px; text-align: left; background: #f8fafc; color: #334155; border-bottom: 1px solid #f0f0f0;">Date</th>
+                        <th style="padding: 15px; text-align: left; background: #f8fafc; color: #334155; border-bottom: 1px solid #f0f0f0;">User</th>
+                        <th style="padding: 15px; text-align: left; background: #f8fafc; color: #334155; border-bottom: 1px solid #f0f0f0;">Vehicle</th>
+                        <th style="padding: 15px; text-align: left; background: #f8fafc; color: #334155; border-bottom: 1px solid #f0f0f0;">Rating</th>
+                        <th style="padding: 15px; text-align: left; background: #f8fafc; color: #334155; border-bottom: 1px solid #f0f0f0;">Comment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for review in reviews %}
+                    <tr style="border-bottom: 1px solid #f0f0f0; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#f8fafc';" onmouseout="this.style.backgroundColor='transparent';">
+                        <td style="padding: 15px; white-space: nowrap; color: #555;">{{ review.created_at|date:"M d, Y" }}</td>
+                        <td style="padding: 15px;"><strong>{{ review.user.username|default:"Guest" }}</strong></td>
+                        <td style="padding: 15px; color: #2d3e50;">{{ review.vehicle.brand }} {{ review.vehicle.model_name }}</td>
+                        <td style="padding: 15px; color: #eab308; font-weight: bold;">★ {{ review.rating }}</td>
+                        <td style="padding: 15px; color: #555; max-width: 300px;">{{ review.comment }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: #777;">
+                            No feedback records found in the database.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 100px 0;">
+            <h2 style="color: #ef4444;">Access Denied</h2>
+            <p style="color: #555;">You must have administrative (Staff) privileges to view this report.</p>
+            <a href="{% url 'home' %}" class="btn-outline-blue" style="margin-top: 20px; display: inline-block;">Return Home</a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

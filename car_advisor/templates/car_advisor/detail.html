@@ -1,0 +1,51 @@
+{% extends "car_advisor/layout.html" %}
+
+{% block content %}
+<a href="{% url 'home' %}" class="btn btn-outline" style="margin-bottom: 1rem;">&larr; Back to Listings</a>
+
+<div class="detail-header">
+    {% if vehicle.image %}
+        <img src="{{ vehicle.image.url }}" alt="{{ vehicle.brand }}" class="detail-img">
+    {% else %}
+        <div class="detail-img" style="background: #e5e7eb; display: flex; align-items: center; justify-content: center; min-height: 300px;">No Image</div>
+    {% endif %}
+    
+    <div>
+        <h1 style="margin-top: 0; color: var(--primary);">{{ vehicle.brand }} {{ vehicle.model_name }}</h1>
+        <p style="font-size: 1.2rem; color: #666;">{{ vehicle.get_year_category_display }} | {{ vehicle.trim }} | Budget: {{ vehicle.budget_level }}</p>
+        
+        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
+            <h3>Core Metrics</h3>
+            <p><strong>Affordability Score:</strong> {{ vehicle.affordability_score }}/10</p>
+            <p><strong>Reliability Score:</strong> {{ vehicle.reliability_score }}/100</p>
+            <p><strong>Safety Rating:</strong> {{ vehicle.safety_rating }}/5</p>
+            <p><strong>Avg Annual Repairs:</strong> ${{ vehicle.avg_annual_maintenance }}</p>
+        </div>
+    </div>
+</div>
+
+<div style="background: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+    <h2>⚠️ Known Issues & Ownership Risks</h2>
+    <p>{{ vehicle.common_issues }}</p>
+</div>
+
+<h2>Maintenance Breakdown</h2>
+<div class="maint-grid">
+    <div class="maint-item">
+        <strong>🛢️ Oil & Brakes</strong>
+        <p>{{ vehicle.maint_oil_brakes }}</p>
+    </div>
+    <div class="maint-item">
+        <strong>🔋 Battery & Electrical</strong>
+        <p>{{ vehicle.maint_battery }}</p>
+    </div>
+    <div class="maint-item">
+        <strong>⚙️ Transmission</strong>
+        <p>{{ vehicle.maint_transmission }}</p>
+    </div>
+    <div class="maint-item">
+        <strong>🛞 Tires & Suspension</strong>
+        <p>{{ vehicle.maint_tires }}</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "car_advisor/layout.html" %}
+
+{% block content %}
+<div class="container" style="padding: 60px 15px;">
+    <div class="section-title">
+        <h2>Vehicle Comparison Tool</h2>
+        <hr>
+        <div class="comparison-intro">
+            <p>Our comparison engine evaluates more than just the sticker price. We analyze <strong>depreciation curves, historical repair data, and specific model reliability</strong> to provide a clear picture of what these vehicles will cost you over the next five years.</p>
+            <div class="instruction-box">
+                <span>💡 <strong>How it works:</strong> Select up to three vehicles below to generate a side-by-side maintenance and affordability report.</span>
+            </div>
+        </div>
+    </div>
+
+    <form method="get" class="comparison-selector-form">
+        </form>
+    
+    </div>
+
+    <form method="get" class="comparison-form">
+        <div class="selection-container">
+            <h3>Select Vehicles to Compare</h3>
+            <p class="limit-text">Choose up to 3 models for the best analysis</p>
+            
+            <div class="selection-grid">
+                {% for car in all_cars %}
+                <label class="car-option">
+                    <input type="checkbox" name="vehicle_ids" value="{{ car.id }}">
+                    <span class="car-name">{{ car.brand }} {{ car.model_name }}</span>
+                </label>
+                {% endfor %}
+            </div>
+            
+            <button type="submit" class="btn-run">Run Comparison</button>
+        </div>
+    </form>
+
+    {% if compare_list %}
+    <div class="comparison-results">
+        
+        {% if recommendation %}
+            <div class="recommendation-banner">
+                <div class="banner-icon">🏆</div>
+                <div class="banner-text">
+                    <h3>Advisor Top Pick: {{ recommendation.brand }} {{ recommendation.model_name }}</h3>
+                    <p>Highest affordability score due to low maintenance costs.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="table-responsive">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            {% for vehicle in compare_list %}
+                            <th>{{ vehicle.brand }} {{ vehicle.model_name }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Price</strong></td>
+                            {% for vehicle in compare_list %}<td>${{ vehicle.price }}</td>{% endfor %}
+                        </tr>
+                        <tr>
+                            <td><strong>Est. Annual Repairs</strong></td>
+                            {% for vehicle in compare_list %}<td>${{ vehicle.avg_annual_maintenance }}</td>{% endfor %}
+                        </tr>
+                        <tr>
+                            <td><strong>Affordability Score</strong></td>
+                            {% for vehicle in compare_list %}
+                            <td class="score-cell {% if vehicle.affordability_score >= 7 %}good-score{% else %}bad-score{% endif %}">
+                                {{ vehicle.affordability_score }}/10
+                            </td>
+                            {% endfor %}
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
