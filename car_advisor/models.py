@@ -97,21 +97,22 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 
 class Vehicle(models.Model):
+    #Specific definitions for dropdowns
     COST_CHOICES = [('Low', 'Low'), ('Medium', 'Medium'), ('High', 'High')]
     YEAR_CHOICES = [(5, '5-Year Old'), (10, '10-Year Old')]
     FUEL_CHOICES = [('Petrol', 'Petrol'), ('Hybrid', 'Hybrid'), ('EV', 'EV')]
 
-    # Basic Information
+    #Basic car info
     brand = models.CharField(max_length=100)
     model_name = models.CharField(max_length=100)
-    year_category = models.IntegerField(choices=YEAR_CHOICES, help_text="Enter 5 for 5-year, 10 for 10-year old models")
+    year_category = models.IntegerField(choices=YEAR_CHOICES)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     
-    # Image and Description
+    #Vehicle media and description
     image = models.ImageField(upload_to='car_images/', null=True, blank=True)
-    description = models.TextField(blank=True, null=True, help_text="Detailed description of the vehicle.")
+    description = models.TextField(blank=True, null=True)
     
-    # Specifications
+    #Vehicle Specs
     trim = models.CharField(max_length=100, blank=True, null=True)
     common_issues = models.TextField(blank=True, null=True)
     seats = models.IntegerField(default=5)
@@ -119,16 +120,19 @@ class Vehicle(models.Model):
     safety_rating = models.CharField(max_length=50, blank=True, null=True)
     reliability_score = models.IntegerField(default=0)
 
-    # Comparison / Cost Fields
+    #Car Cost stuff
     maintenance_cost_level = models.CharField(max_length=10, choices=COST_CHOICES, default='Medium')
     avg_annual_maintenance = models.DecimalField(max_digits=10, decimal_places=2, default=500.00)
 
     def affordability_score(self):
-        # Calculates a score based on reliability and maintenance level
+        # Calculates value score, reliability, and maintenance penalty
+        # Helps with comparison recommendations
         base = self.reliability_score / 10
         penalty = 0
-        if self.maintenance_cost_level == 'High': penalty = 3.5
-        elif self.maintenance_cost_level == 'Medium': penalty = 1.5
+        if self.maintenance_cost_level == 'High': 
+            penalty = 3.5
+        elif self.maintenance_cost_level == 'Medium': 
+            penalty = 1.5
         return max(1.0, round(base - penalty, 1))
 
     def __str__(self):
@@ -136,6 +140,7 @@ class Vehicle(models.Model):
 
 
 class ContactMessage(models.Model):
+    # Contact form inquiry types
     INQUIRY_CHOICES = [
         ('General Inquiry', 'General Inquiry'),
         ('Specific Car Question', 'Specific Car Question'),
@@ -146,18 +151,18 @@ class ContactMessage(models.Model):
     email = models.EmailField()
     inquiry_type = models.CharField(max_length=50, choices=INQUIRY_CHOICES, default='General Inquiry')
     message = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True)  
 
     def __str__(self):
         return f"{self.name} - {self.inquiry_type}"
 
 
 class Review(models.Model):
-    # Foreign keys link this review to a specific car and a specific user
+    # Links review to vehicle and user
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, related_name='reviews')
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     
-    # Feedback Data
+    # Review data
     rating = models.IntegerField()
     comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)

@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 
+# URL patterns for car advisor app
 urlpatterns = [
     path("", views.home, name="home"),
     path("cars/", views.cars_list, name="cars"),
